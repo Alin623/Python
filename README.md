@@ -32,19 +32,20 @@ La revisión incluye comprobaciones de teclado, lector de pantalla (árbol de ac
 
 **Fase 1 — Observación a 320 px (equivale a 400 % de zoom):** en el original aparece desplazamiento horizontal (la página mide 420 px) causado por el `<video width="400">`; la cabecera se parte en varias líneas y el contenido queda apretado. A 200 % (640 px) no hay desplazamiento. En el corregido no hay desplazamiento horizontal a 320, 640 ni 1280 px.
 
-### Registro de tareas de teclado
+## 7. Fase 2. Navegación con teclado (45 minutos)
 
-| ID | Tarea | Original | Corregido |
+Comprobación realizada sobre `original/index.html`, usando exclusivamente navegación por teclado.
+
+| N.º | Tarea | ¿Lo consigues? | Observaciones |
 |---|---|---|---|
-| T1 | Llegar a «Contacto» y activarlo | **No.** Inicio, Excursiones y Contacto son `<span onclick>`: no reciben foco. | **Sí.** Son enlaces dentro de `<nav>`; se alcanzan con Tab y se activan con Enter. |
-| T2 | Usar el buscador (lupa) | **No.** La lupa es un `<img onclick>` y no recibe foco. | **Sí.** Es un `<button aria-label="Buscar">` alcanzable y operable con Enter/Espacio. |
-| T3 | Abrir «Ruta del Quijote» | **Sí.** El enlace «Leer más» se alcanza y se activa con Enter (la página enlazada no existe en el proyecto: no es un fallo de accesibilidad). | **Sí.** El enlace «Leer más sobre Ruta del Quijote» se alcanza y se activa con Enter. |
-| T4 | Rellenar el formulario | **Con dificultad.** Se escribe y se elige excursión con flechas, pero sin etiquetas visibles persistentes y con orden de foco alterado. | **Sí.** Orden lógico nombre, email, fecha, excursión; etiquetas visibles y foco visible. |
-| T5 | Enviar la reserva | **No.** «Reservar» es un `<div>`: Enter y Espacio no hacen nada. Solo funciona con ratón. | **Sí.** `<button type="submit">`: Enter y Espacio validan y muestran «Reserva enviada». |
-| T6 | Aceptar o cerrar cookies | **No.** «Aceptar» es un `<span onclick>` y no recibe foco; el banner sigue visible. | **Sí.** Botón alcanzable; Enter cierra el banner y mueve el foco al contenido principal. |
-| T7 | Llegar al enlace del pie | **Con dificultad.** «Aviso legal» y los iconos se alcanzan, pero quedan bajo el banner y sin foco visible. | **Sí.** Se alcanzan con foco visible y nada los tapa. |
+| T1 | Llegar al enlace "Contacto" del menú y activarlo. | No | «Contacto» está implementado como un `<span>` con `onclick`; no recibe el foco con Tab y no es alcanzable ni activable como enlace mediante teclado. |
+| T2 | Usar el buscador (icono de lupa). | No | La lupa es una `<img>` con `onclick`, no un control alcanzable por teclado. No aparece como parada de Tab ni puede activarse con Enter o Espacio. |
+| T3 | Abrir el detalle de la excursión "Ruta del Quijote". | No | El enlace «Leer más» de la tarjeta sí puede recibir foco y activar Enter, pero `quijote.html` no existe en la carpeta `original/`; la navegación termina en un error de página no encontrada. |
+| T4 | Rellenar el formulario de reserva completo. | Con dificultad | Los campos pueden alcanzarse con Tab y rellenarse por teclado, pero el recorrido es confuso: el primer Tab lleva a «Reservar» por el `tabindex="5"` y después pasan enlaces y campos. Los placeholders sustituyen etiquetas persistentes y la fecha no tiene un campo de fecha nativo. |
+| T5 | Enviar la reserva. | No | «Reservar» es un `<div tabindex="5">`, no un botón nativo. Al darle Enter o Espacio desde ese elemento no se activa el envío ni aparece el mensaje de reserva. |
+| T6 | Aceptar o cerrar el aviso de cookies. | No | «Aceptar» está implementado como un `<span>` y no recibe el foco con Tab, por lo que no puede aceptarse ni cerrarse con teclado. |
+| T7 | Llegar al enlace del pie de página. | Sí | «Aviso legal» es un enlace real y aparece en el recorrido de Tab del pie de página. Llegar a él con Tab es posible. |
 
-Tareas conseguidas sin dificultad: **1 de 7** en el original; **7 de 7** en el corregido. En el original el foco no es visible en ninguna de las 11 paradas de Tab y no hay forma de saltar el menú.
 
 ### Registro de tareas con lector de pantalla
 
